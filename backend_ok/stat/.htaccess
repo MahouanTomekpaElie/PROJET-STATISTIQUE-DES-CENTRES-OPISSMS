@@ -1,0 +1,15 @@
+Options -MultiViews
+RewriteEngine On
+
+RewriteBase /stat/
+
+# laisser passer les fichiers existants
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# laisser passer l'API backend
+RewriteRule ^backend/ - [L]
+
+# routes React → index.html
+RewriteRule ^ index.html [L]
